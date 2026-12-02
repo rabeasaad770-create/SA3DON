@@ -33,6 +33,38 @@ button.on{background:var(--ac);color:var(--on,#fff);border-color:var(--ac)}
 #side label{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:4px 0}
 #side input[type=number],#side select{width:72px;min-height:34px;font-size:14px;background:var(--cv);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:0 4px;direction:ltr;box-sizing:border-box}
 #side button{width:100%;margin-top:6px;font-size:13px;white-space:normal;line-height:1.25;padding:6px 8px}
+#side{width:224px;padding:10px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+#side .sec{background:var(--cv);border:1px solid var(--bd);border-radius:14px;overflow:hidden;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#side .sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;font-weight:700;font-size:14px;user-select:none;-webkit-tap-highlight-color:transparent}
+#side .sec>summary::-webkit-details-marker{display:none}
+#side .sec>summary::after{content:"\25BE";margin-inline-start:auto;opacity:.55;font-size:12px;transition:transform .2s}
+#side .sec:not([open])>summary::after{transform:rotate(90deg)}
+#side .sec[open]>summary{border-bottom:1px solid var(--bd)}
+#side .sec .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--pn);border:1px solid var(--bd);font-size:15px;flex:none}
+#side .sb{padding:12px;display:flex;flex-direction:column;gap:9px}
+#side .sb label{margin:0;padding:6px 10px;background:var(--pn);border:1px solid var(--bd);border-radius:10px;min-height:42px;box-sizing:border-box;gap:8px;line-height:1.3}
+#side .sb label.col{flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px}
+#side .sb input[type=number],#side .sb select{width:88px;min-height:34px;border-radius:8px}
+#side .sb select{width:100px}
+#side .sb label.col select{width:100%!important}
+#side .sb input[type=checkbox]{width:22px;height:22px;accent-color:#2f9e44;flex:none}
+#side .sb button{margin:0;min-height:40px;border-radius:10px;font-size:13.5px}
+#side .sb>div#st{margin:0}
+#side .hint{font-size:12px;line-height:1.55;opacity:.72;padding:0 4px}
+#side .sub{font-size:11.5px;font-weight:700;opacity:.6;letter-spacing:.04em;margin:4px 2px -2px;display:flex;align-items:center;gap:8px}
+#side .sub::after{content:"";flex:1;height:1px;background:var(--bd)}
+#side .sb>.sub:first-child{margin-top:0}
+#side>#st{padding:0 6px}
+#side .sdbar{display:flex;gap:8px;flex:none}
+#side .sdbar button{width:auto;flex:1;margin:0;min-height:40px;border-radius:10px;font-size:13.5px}
+#side .mv{display:none;gap:6px;margin-inline-start:auto}
+#side.ordering .mv{display:flex}
+#side.ordering .sec>summary::after{display:none}
+#side .mv button{width:38px;min-height:36px;padding:0;margin:0;border-radius:8px;font-size:14px}
+#side.ordering .sec{outline:2px dashed var(--bd);outline-offset:-2px}
+#side.ordering .sec>summary{cursor:default}
+.fp .vdg{display:flex;gap:6px}.fp .vdg button{flex:1;text-align:center;margin-top:8px}
+.fp .vdr{display:grid;grid-template-columns:1fr 70px 34px;gap:6px;align-items:center;margin-top:8px}.fp .vdr button{margin:0;text-align:center;font-size:13px;white-space:normal;line-height:1.25}.fp .vdr input{width:100%;min-height:36px;box-sizing:border-box;direction:ltr}.fp .vdr span{font-size:12px;opacity:.75}
 #st{font-size:12px;opacity:.75;margin-top:6px}
 #mp{position:fixed;top:56px;inset-inline-end:8px;width:310px;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px;z-index:8;display:none;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:14px}
 #mp .mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mp h4{margin:0 0 2px;font-size:14px;text-align:center}#mp button{width:100%;margin-top:6px;font-size:14px}#mp label{display:flex;gap:8px;align-items:center;margin-top:8px}
@@ -46,7 +78,7 @@ button.on{background:var(--ac);color:var(--on,#fff);border-color:var(--ac)}
 #tf{width:100%;margin-top:6px;direction:ltr;font-size:15px}
 #tv{margin-top:8px;padding:8px;border:1px dashed var(--bd);border-radius:8px;min-height:44px;font-size:30px;line-height:1.5;text-align:center;overflow:hidden;white-space:nowrap}
 #brand{position:sticky;inset-inline-start:0;z-index:2;flex:none;align-self:center;font:700 8px/1.25 system-ui,sans-serif;letter-spacing:.4px;text-align:center;color:#fff;background:linear-gradient(135deg,#7048e8,#d6336c);padding:3px 8px;border-radius:8px;white-space:nowrap;direction:ltr;user-select:none}
-#tt{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:90%;display:none;z-index:9;text-align:center}
+#tt{pointer-events:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:90%;display:none;z-index:9;text-align:center}
 #gm{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px}
 #gm>div{background:var(--pn);border-radius:12px;padding:12px;width:min(640px,100%);max-height:90%;display:flex;flex-direction:column;gap:8px}
 #gm textarea{height:50vh;direction:ltr;font-family:monospace;font-size:13px;background:var(--cv);color:var(--tx);border:1px solid var(--bd);border-radius:6px}
@@ -61,7 +93,7 @@ button.on{background:var(--ac);color:var(--on,#fff);border-color:var(--ac)}
  <button data-t="sel" class="on">تحديد</button><button class="mmb">☐ متعدد</button><button class="clrb">إلغاء التحديد</button>
  <label style="gap:6px"><input type="color" id="cl" value="#e03131" style="width:44px;height:40px;padding:0;border:0;background:none">لون</label><button id="bk">لوّن المحدد</button><button id="bu">توحيد الألوان</button>
  <button id="shp">شكل ▾</button>
- <button data-t="trim">مقص ✂</button><button data-t="spen">S PEN ✎</button><button id="smb">تنعيم المحدد ◠</button>
+ <button data-t="trim">مقص ✂</button><button data-t="spen">S PEN ✎</button><button data-t="node" id="nbn">Node Edit ◇</button><button id="vkb">Ctrl·Shift·Alt</button><button id="smb">تنعيم المحدد ◠</button>
  <button data-t="meas">متر 📏</button>
  <button id="bj">لزق</button><button id="bs">فصل</button><button id="bp">ربط / قفل</button><button id="bt">نص Aa</button><button id="bg">محاكاة G-code</button>
  <button id="fin">إنهاء الخط</button>
@@ -75,23 +107,27 @@ button.on{background:var(--ac);color:var(--on,#fff);border-color:var(--ac)}
 </div>
 <div id="main">
  <div id="cw"><div id="rbar"></div><canvas id="cv"></canvas></div>
- <div id="side">
-  <h3>اللوح (مم)</h3>
+<div id="side">
+<details class="sec" open><summary><span class="ic">📐</span><span>اللوح (مم)</span></summary><div class="sb">
   <label>العرض<input type="number" id="sw" value="700"></label>
   <label>الطول<input type="number" id="sh" value="2430"></label>
-  <h3>لزق الخطوط</h3>
-  <label>مسافة اللزق (مم)<input type="number" id="jt" value="1" step="any" min="0"></label>
-  <h3>الشبكة (مم)</h3>
+</div></details>
+<details class="sec" open><summary><span class="ic">🧲</span><span>الشبكة والمغناطيس</span></summary><div class="sb">
+<div class="sub">الشبكة</div>
   <label>عرض المربع<input type="number" id="gs" value="100" min="1" step="any"></label>
-  <label>نوع المغناطيس<select id="snm" style="min-height:40px;font-size:14px;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:0 6px;width:100%"><option value="all">نقاط الشكل + الشبكة</option><option value="pts">نقاط الشكل فقط</option><option value="grid">مربعات الشبكة فقط</option><option value="step">خطوة المغناطيس فقط</option></select></label>
-  <div style="font-size:12px;opacity:.75;margin:-2px 0 6px">المغناطيس بيشتغل لما خانة «مغناطيس» فوق تكون متعلّمة. المربع الأخضر = نقطة في شكل، والعلامة الزرقا = تقاطع في الشبكة.</div>
-  <label>خطوة المغناطيس<input type="number" id="ss" value="5" min="0.1" step="any"></label>
   <label>إظهار الشبكة<input type="checkbox" id="sg" checked></label>
   <label>خطوط في منتصف المربع<input type="checkbox" id="sgm"></label>
-  <h3>نعومة الدواير والأقواس</h3>
-  <label>الدقة (مم)<input type="number" id="ctol" value="0.02" min="0.001" step="any"></label>
-  <div style="font-size:12px;opacity:.75;margin:-2px 0 6px">أقصى بعد بين القوس الحقيقي والخطوط اللي بتكوّنه. رقم أصغر = نقط أكتر ودايرة أنعم.</div>
-  <h3>أبعاد الشكل (مم)</h3>
+<div class="sub">المغناطيس</div>
+  <label class="col">نوع المغناطيس<select id="snm" style="min-height:40px;font-size:14px;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:0 6px;width:100%"><option value="all">نقاط الشكل + الشبكة</option><option value="pts">نقاط الشكل فقط</option><option value="grid">مربعات الشبكة فقط</option><option value="step">خطوة المغناطيس فقط</option></select></label>
+<div class="hint">المغناطيس بيشتغل لما خانة «مغناطيس» فوق تكون متعلّمة. المربع الأخضر = نقطة في شكل، والعلامة الزرقا = تقاطع في الشبكة.</div>
+  <label>خطوة المغناطيس<input type="number" id="ss" value="5" min="0.1" step="any"></label>
+</div></details>
+<details class="sec" open><summary><span class="ic">🧰</span><span>أدوات</span></summary><div class="sb">
+<button id="stlb">🧊 معاينة ملف STL</button><input type="file" id="stl_in" accept=".stl" hidden>
+<button id="vdb">🩺 Vector Doctor</button>
+<button id="kbb">⌨ اختصارات الكيبورد (F1)</button>
+</div></details>
+<details class="sec" open><summary><span class="ic">📏</span><span>أبعاد الشكل (مم)</span></summary><div class="sb">
   <label>X<input type="number" id="ex" step="any"></label>
   <label>Y<input type="number" id="ey" step="any"></label>
   <label>العرض / القطر<input type="number" id="ew" step="any"></label>
@@ -99,7 +135,9 @@ button.on{background:var(--ac);color:var(--on,#fff);border-color:var(--ac)}
   <label>قفل النسبة (العرض/الارتفاع)<input type="checkbox" id="ra"></label>
   <button id="nr">إضافة مستطيل بالأبعاد دي</button>
   <button id="nc">إضافة دائرة (القطر = العرض)</button>
-  <h3>Profiling</h3>
+</div></details>
+<details class="sec" open><summary><span class="ic">🛠</span><span>Profiling</span></summary><div class="sb">
+<div class="sub">القطع</div>
   <label>النوع<select id="pt"><option value="out">Outside</option><option value="in">Inside</option><option value="on">On</option></select></label>
   <label>Allowance<input type="number" id="al" value="0" step="0.1"></label>
   <label>قطر البنطة<input type="number" id="td" value="4" step="0.1"></label>
@@ -110,10 +148,19 @@ button.on{background:var(--ac);color:var(--on,#fff);border-color:var(--ac)}
   <label>Safe Z<input type="number" id="sz" value="5"></label>
   <label>RPM<input type="number" id="rp" value="18000"></label>
   <button id="calc" class="on">حساب المسار</button>
+<div class="sub">المحاكاة والـ G-code</div>
   <label>سرعة المحاكاة<select id="sp"><option value="1">×1</option><option value="3" selected>×3</option><option value="10">×10</option><option value="30">×30</option></select></label>
   <button id="sm">▶ محاكاة حركة البنطة</button>
   <button id="sx">إيقاف / مسح المحاكاة</button>
   <button id="gc">عرض G-code</button>
+</div></details>
+<details class="sec"><summary><span class="ic">🔗</span><span>لزق الخطوط</span></summary><div class="sb">
+  <label>مسافة اللزق (مم)<input type="number" id="jt" value="1" step="any" min="0"></label>
+</div></details>
+<details class="sec"><summary><span class="ic">◠</span><span>نعومة الدواير والأقواس</span></summary><div class="sb">
+  <label>الدقة (مم)<input type="number" id="ctol" value="0.02" min="0.001" step="any"></label>
+<div class="hint">أقصى بعد بين القوس الحقيقي والخطوط اللي بتكوّنه. رقم أصغر = نقط أكتر ودايرة أنعم.</div>
+</div></details>
   <div id="st"></div>
  </div>
 </div>
@@ -143,6 +190,23 @@ button.on{background:var(--ac);color:var(--on,#fff);border-color:var(--ac)}
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button id="o1">→ يمين</button><button id="o2">← شمال</button><button id="o3">⇥ لأول الشريط</button><button id="o4">⇤ لآخره</button></div>
  <button id="o8" style="border-color:var(--ac)">⇄ انقل للقايمة اليمين</button>
  <button id="o5">إخفاء / إظهار الزرار</button><button id="o6">رجوع للترتيب الأصلي</button><button id="o7" class="on">تم</button></div>
+<div id="mk_p" class="fp"><div class="fh"><b>Ctrl · Shift · Alt</b><button class="fx">✕</button></div>
+ <div class="hn">لو مفيش كيبورد على التابلت، فعّل المفاتيح دي زي ما تكون ماسكها. بتفضل شغالة لحد ما تطفيها.</div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><button id="vk_c">Ctrl</button><button id="vk_s">Shift</button><button id="vk_a">Alt</button></div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px"><span></span><button class="vka" data-k="ArrowUp">↑</button><span></span><button class="vka" data-k="ArrowLeft">←</button><span></span><button class="vka" data-k="ArrowRight">→</button><span></span><button class="vka" data-k="ArrowDown">↓</button><span></span></div>
+ <button id="vk_x">إلغاء كل المفاتيح</button>
+ <div class="hn">• Shift أو Ctrl + دوسة على شكل = يضيفه للتحديد أو يشيله. Shift أو Ctrl + سحب مربع = يضيف للتحديد.<br>• Ctrl + سحب شكل محدد = ينسخه ويحرك النسخة.<br>• Shift = يوقف المغناطيس طول ما هو شغال.<br>• الأسهم: تحرك المحدد. Alt + سهم: نافذة Nudge. Ctrl + سهم: محاذاة. Shift + ← أو ↓: توسيط. Ctrl+Alt + سهم: نسخ وتحريك.</div></div>
+<div id="nd_p" class="fp"><div class="fh"><b>Node Editing</b><button class="fx">✕</button></div>
+ <div class="hn" id="ndi">دوس على شكل عشان تعدّل نقطه</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button id="ndp">◀ النقطة اللي قبلها</button><button id="ndn">النقطة اللي بعدها ▶</button></div>
+ <label>X<input type="number" id="ndx" step="any"></label><label>Y<input type="number" id="ndy" step="any"></label>
+ <button id="nda">＋ إضافة نقطة (دوس على الخط)</button>
+ <button id="ndd">✕ حذف النقطة المحددة</button>
+ <button id="ndb">✂ فصل الخط عند النقطة (Break)</button>
+ <button id="ndc">⟲ قفل / فتح الشكل (Close / Open)</button>
+ <label>نصف القطر<input type="number" id="ndr" value="10" min="0.1" step="any"></label><button id="ndf">◠ تدوير الركن عند النقطة (Fillet)</button>
+ <button id="ndv">○ تحويل الدايرة لنقط</button>
+ <div class="hn">اسحب أي مربع لتحريك النقطة. دوس على علامة + في منتصف الضلع عشان تضيف نقطة وتسحبها على طول. المغناطيس شغال وانت بتسحب. الدايرة: المربع للمركز والمعين البرتقالي للقطر.</div></div>
 <div id="gp" class="fp"><div class="fh"><b>محاكاة G-code</b><button class="fx">✕</button></div>
  <textarea id="gi" rows="7" dir="ltr" spellcheck="false" placeholder="الصق الـ G-code هنا (G0 G1 G2 G3 ...)" style="font-family:monospace;font-size:13px"></textarea>
  <button id="gl">استخدم G-code بتاع الرسم الحالي</button>
@@ -180,6 +244,51 @@ button.on{background:var(--ac);color:var(--on,#fff);border-color:var(--ac)}
  <button id="tri" data-t="pg">△ مثلث (3 أضلاع)</button>
  <button data-t="pg">⬡ مضلع بعدد الأضلاع المكتوب</button>
  <div class="hn">اكتب عدد الأضلاع الأول وبعدين اختار الزرار. للمستطيل والمربع والبيضاوي اسحب من ركن لركن. للمثلث والمضلع اسحب من المركز لحد الرأس (اتجاه السحب بيحدد دوران الشكل).</div></div>
+<style>#stl_m button{min-height:38px;padding:0 12px;font-size:14px;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:8px;cursor:pointer}</style>
+<div id="stl_m" style="display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.65);align-items:center;justify-content:center">
+ <div style="width:min(1100px,96vw);height:min(760px,92vh);display:flex;flex-direction:column;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5)">
+  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--bd)">
+   <b id="stl_t" style="flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">معاينة STL</b>
+   <button data-sv="iso">Iso</button><button data-sv="top">Top</button><button data-sv="front">Front</button><button data-sv="right">Right</button><button id="stl_w">شبكة سلكية</button><button id="stl_o">📂 ملف تاني</button><button id="stl_x">✕</button>
+  </div>
+  <div id="stl_c" style="flex:1;min-height:0;position:relative"></div>
+  <div style="padding:6px 10px;font-size:13px;border-top:1px solid var(--bd)"><div id="stl_i"></div><div style="opacity:.7;font-size:12px">اسحب للتدوير • Shift + سحب أو كليك يمين للتحريك • عجلة الماوس أو قرصة بإصبعين للتقريب • Esc للقفل</div></div>
+ </div></div>
+<div id="vd_p" class="fp" style="width:350px"><div class="fh"><b>Vector Doctor 🩺</b><button class="fx">✕</button></div>
+ <h4>Tolerance</h4>
+ <label>Curve tolerance<input type="number" id="vdt" value="0.01" step="any" min="0"></label>
+ <h4>Select Specific Vectors</h4>
+ <label>Select from current selection only<input type="checkbox" id="vds"></label>
+ <div class="vdg"><button data-vd="open">Open</button><button data-vd="closed">Closed</button><button data-vd="dup">Duplicates</button></div>
+ <div class="vdg"><button data-vd="cw">Clockwise</button><button data-vd="ccw">Anticlockwise</button></div>
+ <div class="vdr"><button data-vd="asm">Closed vectors smaller than</button><input type="number" id="vda1" value="0" min="0" step="any"><span>mm²</span></div>
+ <div class="vdr"><button data-vd="alg">Closed vectors larger than</button><input type="number" id="vda2" value="0" min="0" step="any"><span>mm²</span></div>
+ <div class="vdr"><button data-vd="lsh">Vectors shorter than</button><input type="number" id="vdl1" value="0" min="0" step="any"><span>mm</span></div>
+ <div class="vdr"><button data-vd="llg">Vectors longer than</button><input type="number" id="vdl2" value="0" min="0" step="any"><span>mm</span></div>
+ <h4>Identify Problems</h4>
+ <label>Coincident points<input type="checkbox" id="vdc" checked></label>
+ <label>Tolerance<input type="number" id="vdct" value="0.01" step="any" min="0"></label>
+ <label>Vector intersections<input type="checkbox" id="vdi" checked></label>
+ <div class="vdg"><button id="vdid">Identify</button><button id="vdcl">Clear Markers</button></div>
+ <h4>Fix Problems</h4>
+ <label>Remove vector loops<input type="checkbox" id="vdl" checked></label>
+ <button id="vdfx" class="on">Fix Problems</button>
+ <div class="hn">الدايرة الحمرا بصليب = نقط متطابقة، وبـ X = تقاطع. خانة «Select from current selection only» بتحصر الشغل على المحدد. «Closed» بتشمل الدواير. اتجاه العقارب مقاس بالمحاور العادية (Y لفوق). «Ungroup» مش موجودة لأن البرنامج مفيهش تجميع.</div></div>
+<div id="ng_p" class="fp"><div class="fh"><b>Nudge Distance — مسافة التحريك</b><button class="fx">✕</button></div>
+ <label>المسافة (مم)<input type="number" id="ngd" value="1" min="0.01" step="any"></label>
+ <div class="hn">بعد ما تحدد المسافة، الأسهم بتحرك المحدد بالمسافة دي. Ctrl+Alt+سهم بينسخ المحدد في مكانه ويحرك الأصل.</div></div>
+<div id="kb_p" class="fp" style="width:360px"><div class="fh"><b>⌨ اختصارات الكيبورد (ArtCAM 2018)</b><button class="fx">✕</button></div><div id="kbl"></div>
+ <div class="hn">الاختصارات شغالة مع أي لغة كيبورد (عربي أو إنجليزي). مش بتشتغل وانت بتكتب في خانة.</div></div>
+<div id="pen_p" class="fp"><div class="fh"><b>S PEN ✎</b><button class="fx">✕</button></div>
+ <h4>المغناطيس</h4>
+ <label>يلزق على<select id="pnm"><option value="pts">نقاط الشكل</option><option value="grid">مربعات الشبكة</option><option value="all">الاتنين</option><option value="none">من غير مغناطيس</option></select></label>
+ <div class="hn">بيشتغل على بداية ونهاية الخط. المربع الوردي = نقطة في شكل، والعلامة الزرقا = تقاطع في الشبكة. خانة «مغناطيس» اللي فوق لازم تكون متعلّمة.</div>
+ <h4>تنعيم الرسمة ◠</h4>
+ <label>تنعيم تلقائي بعد ما ترسم<input type="checkbox" id="pns"></label>
+ <label>قوة التنعيم <b id="pnv" style="min-width:2em;text-align:center">5</b></label>
+ <input type="range" id="pnk" min="1" max="10" step="1" value="5" style="width:100%;margin-top:6px">
+ <label>حافظ على الزوايا الحادة<input type="checkbox" id="pnc" checked></label>
+ <div class="hn">التنعيم بيتطبق على الرسمة نفسها بعد ما ترفع القلم (نفس تنعيم المحدد). الأسهم والخطوط المستقيمة مش بتتأثر.</div></div>
 <div id="sm_p" class="fp"><div class="fh"><b>تنعيم المحدد ◠</b><button id="smx" style="width:auto;margin:0;min-height:36px">✕</button></div>
  <label>قوة التنعيم <b id="smv" style="min-width:2em;text-align:center">5</b></label>
  <input type="range" id="smk" min="0" max="10" step="1" value="5" style="width:100%;margin-top:6px">
@@ -307,8 +416,10 @@ function draw(){const r=cv.getBoundingClientRect();g.clearRect(0,0,r.width,r.hei
  updDim();
  if(box){const A=W2S(box.a),B=W2S(box.b),c=box.b[0]<box.a[0];g.save();g.lineWidth=1.5;g.setLineDash(c?[6,4]:[]);g.strokeStyle=c?'#2f9e44':'#1f6feb';g.fillStyle=c?'rgba(47,158,68,.15)':'rgba(31,111,235,.15)';g.fillRect(A[0],A[1],B[0]-A[0],B[1]-A[1]);g.strokeRect(A[0],A[1],B[0]-A[0],B[1]-A[1]);g.restore()}
  if(spen&&spen.p.length>1){g.save();g.strokeStyle=cssv('--sl');g.lineWidth=2;g.lineJoin='round';path(spen.p,false);g.restore()}
- if(tool==='spen'){[spen&&spen.s0,spen?spen.hov:penHov].forEach(q=>{if(!q)return;const m=W2S(q);g.save();g.strokeStyle='#e64980';g.lineWidth=2.5;g.strokeRect(m[0]-7,m[1]-7,14,14);g.restore()})}
+ if(tool==='spen'){[spen&&spen.s0,spen?spen.hov:penHov].forEach(q=>{if(!q)return;const m=W2S(q),gr=penIsGrid(q);g.save();g.strokeStyle=gr?'#1f6feb':'#e64980';g.lineWidth=2.5;if(gr){g.beginPath();g.moveTo(m[0]-11,m[1]);g.lineTo(m[0]+11,m[1]);g.moveTo(m[0],m[1]-11);g.lineTo(m[0],m[1]+11);g.stroke();g.strokeRect(m[0]-6,m[1]-6,12,12)}else g.strokeRect(m[0]-7,m[1]-7,14,14);g.restore()})}
  if(sim&&paths.length)drawSim();if(gsim)drawG();
+ if(tool==='node')try{drawNodes()}catch(e){}
+ try{drawVD()}catch(e){}
  try{drawSnapHint()}catch(e){}
  try{drawPivot()}catch(e){}
  $('st').textContent='الأشكال: '+shapes.length+(ms.length>1?' | محدد: '+ms.length+' أشكال':'')+(sel>=0?' | محدد: '+(shapes[sel].t==='c'?'دائرة':'خط/شكل'):'')}
@@ -320,9 +431,10 @@ const slop=e=>e.pointerType==='mouse'?3:10;
 cv.addEventListener('pointermove',e=>{if(e.pointerType==='pen')lastPen=Date.now()});
 cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')lastPen=Date.now();else if(e.pointerType==='touch'&&Date.now()-lastPen<700)return;
  cv.setPointerCapture(e.pointerId);P.set(e.pointerId,e);moved=false;if(P.size===1)P0={x:e.clientX,y:e.clientY};
- if(P.size===2){const[a,b]=[...P.values()];G={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),V:{...V},cx:(a.clientX+b.clientX)/2,cy:(a.clientY+b.clientY)/2};tmp=tmp&&tmp.t==='l'?tmp:null;drag=null;box=null;spen=null;return}
+ if(P.size===2){const[a,b]=[...P.values()];G={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),V:{...V},cx:(a.clientX+b.clientX)/2,cy:(a.clientY+b.clientY)/2};tmp=tmp&&tmp.t==='l'?tmp:null;drag=null;box=null;spen=null;ndDrag=null;return}
  const w=sp(e);
- if(tool==='sel'){const h=hit(w);if(mm){if(h>=0){const c=selIdx(),k=c.indexOf(h);if(k>=0)c.splice(k,1);else c.push(h);ms=c;sel=-1;toast('محدد '+c.length+' شكل',1500)}}else if(h>=0&&ms.length>1&&ms.includes(h)){snap();drag=w;sel=-1}else{ms=[];sel=h;if(h>=0){snap();drag=w}else box={a:w,b:w}}}
+ if(tool==='sel'){cpP=false;const h=hit(w),cT=e.ctrlKey||e.metaKey||vCtrl,sH=e.shiftKey||vShift;if(!mm&&cT&&!sH&&h>=0&&selIdx().includes(h)){cpP=true;cpH=h;drag=w}else if(!mm&&(cT||sH)&&h<0){box={a:w,b:w,add:true}}else if(mm||cT||sH){if(h>=0){const c=selIdx(),k=c.indexOf(h);if(k>=0)c.splice(k,1);else c.push(h);ms=c;sel=-1;toast('محدد '+c.length+' شكل',1500)}}else if(h>=0&&ms.length>1&&ms.includes(h)){snap();drag=w;sel=-1}else{ms=[];sel=h;if(h>=0){snap();drag=w}else box={a:w,b:w}}}
+ else if(tool==='node'){ndDown(e,w)}
  else if(tool==='spen'){const q=rawW(e),s0=penSnap(q);spen={p:[s0||q],s0,hov:s0}}
  else if(tool==='meas'){meas={a:w,b:w}}
  else if(['rect','circ','sq','ell','pg'].includes(tool)){tmp={t:tool==='circ'?'c':'r',k:tool,a:w,p:[w],c:w,r:0}}
@@ -332,8 +444,9 @@ cv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.poin
   V.s=G.V.s*k;const mx=G.cx-r.left,my=G.cy-r.top;V.x=mx-(mx-G.V.x)*k+((a.clientX+b.clientX)/2-G.cx);V.y=my-(my-G.V.y)*k+((a.clientY+b.clientY)/2-G.cy);draw();return}
  const w=sp(e);cur=w;
  if(tool==='sel'&&box){box.b=w}
- else if(tool==='sel'&&drag&&selIdx().length){const dx=w[0]-drag[0],dy=w[1]-drag[1];drag=w;selIdx().forEach(k=>{const s=shapes[k];
+ else if(tool==='sel'&&drag&&selIdx().length){if(cpP&&moved){cpP=false;snap();const I0=selIdx(),cp=I0.map(i=>JSON.parse(JSON.stringify(shapes[i]))),k0=shapes.length;shapes.push(...cp);ms=cp.length>1?cp.map((_,i)=>k0+i):[];sel=cp.length===1?k0:-1;paths=[];toast('نسخة بتتحرك',1000)}const dx=w[0]-drag[0],dy=w[1]-drag[1];drag=w;selIdx().forEach(k=>{const s=shapes[k];
   if(s.t==='c'){s.c=[s.c[0]+dx,s.c[1]+dy]}else s.p=s.p.map(q=>[q[0]+dx,q[1]+dy])})}
+ else if(tool==='node'&&ndDrag){ndMove(w)}
  else if(tool==='spen'&&spen){const q=rawW(e),l=spen.p[spen.p.length-1];spen.hov=penSnap(q);if(Math.hypot(q[0]-l[0],q[1]-l[1])*V.s>2)spen.p.push(q)}
  else if(tool==='meas'&&meas){meas.b=w}
  else if(tmp&&tmp.t==='r'){tmp.p=mkShape(tmp.k,tmp.a,w)}
@@ -342,9 +455,10 @@ cv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.poin
 function up(e){const had=P.has(e.pointerId);P.delete(e.pointerId);if(!had)return;
  if(G){if(P.size<2)G=null;if(P.size===0)drag=null;return}
  const w=sp(e);
- if(tool==='spen'){if(spen)spenDone()}
+ if(tool==='node'){ndUp()}
+ else if(tool==='spen'){if(spen)spenDone()}
  else if(tool==='sel'&&box){finBox()}
- else if(tool==='sel'&&drag){drag=null;save()}
+ else if(tool==='sel'&&drag){if(cpP){cpP=false;const c=selIdx(),k=c.indexOf(cpH);if(k>=0){c.splice(k,1);if(c.length===1){sel=c[0];ms=[]}else{ms=c;sel=-1}}}drag=null;save()}
  else if(tool==='line'&&!moved||(tool==='line'&&moved&&false)){
   if(!tmp){snap();tmp={t:'l',p:[w]}}else{const f=tmp.p[0];
    if(tmp.p.length>=3&&Math.hypot(f[0]-w[0],f[1]-w[1])<14/V.s)finLine(true);else tmp.p.push(w)}}
@@ -359,7 +473,7 @@ cv.addEventListener('pointerleave',()=>{if(snH){snH=null;draw()}});
 try{const v=localStorage.getItem('cam2dSnm');if(v&&$('snm').querySelector('option[value="'+v+'"]'))$('snm').value=v}catch(e){}
 $('snm').addEventListener('change',()=>{try{localStorage.setItem('cam2dSnm',$('snm').value)}catch(e){}snH=null;draw()});
 // الإلغاء (مثلًا لما المتصفح يلغي لمسة القلم) ما بينفذش أي أمر
-cv.addEventListener('pointercancel',e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size<2)G=null;if(drag){drag=null;save()}box=null;meas=null;if(tmp&&tmp.t!=='l')tmp=null;draw()});
+cv.addEventListener('pointercancel',e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size<2)G=null;if(drag){drag=null;save()}box=null;meas=null;if(ndDrag){ndDrag=null;save()}if(tmp&&tmp.t!=='l')tmp=null;draw()});
 cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),k=e.deltaY<0?1.15:1/1.15,mx=e.clientX-r.left,my=e.clientY-r.top;V.x=mx-(mx-V.x)*k;V.y=my-(my-V.y)*k;V.s*=k;draw()},{passive:false});
 function finLine(cl){if(tmp&&tmp.t==='l'&&tmp.p.length>=2){shapes.push({t:'p',p:tmp.p,cl:!!cl});sel=shapes.length-1;save()}tmp=null;draw()}
 $('fin').onclick=()=>finLine(false);
@@ -431,6 +545,197 @@ function alignV(k){const I=selIdx();if(!I.length){toast('حدد شكل أو أك
   shiftS([s],dx,dy)});
  paths=[];save();draw();toast(k==='cm'?'تم التوسيط في اللوح':(I.length<2?'تمت المحاذاة مع اللوح':'تمت المحاذاة'))}
 addEventListener('keydown',e=>{if(e.key==='F9'){e.preventDefault();alignV('cm')}});
+// ===== اختصارات الكيبورد زي ArtCAM 2018 =====
+(function(){
+ const redoS=[],u0=$('und').onclick;
+ $('und').onclick=function(){const b=JSON.stringify(shapes),h=hist.length;u0.call(this);if(hist.length<h){redoS.push({b,a:JSON.stringify(shapes)});if(redoS.length>30)redoS.shift()}};
+ let clip=null,lastNg=0,shHeld=false,kbDone=false;
+ const PAN=['mp','jp','tp','gp','shp_p','aln_p','off_p','sm_p','trf_p','pen_p','ng_p','kb_p','vd_p','nd_p','mk_p'];
+ const typing=t=>t&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&!['checkbox','range','button','color','file'].includes(t.type)));
+ const clone=a=>JSON.parse(JSON.stringify(a)),refresh=()=>{paths=[];save();draw()};
+ function redo(){const t=redoS[redoS.length-1];if(!t||JSON.stringify(shapes)!==t.a){redoS.length=0;toast('مفيش حاجة تعيدها',1500);return}redoS.pop();snap();shapes=JSON.parse(t.b);sel=-1;ms=[];tmp=null;refresh();toast('إعادة ↷',1200)}
+ function copyS(){const I=selIdx();if(!I.length){toast('حدد شكل الأول',1500);return false}clip=I.map(i=>clone(shapes[i]));toast('اتنسخ '+I.length+' شكل',1200);return true}
+ function pasteS(){if(!clip||!clip.length){toast('الحافظة فاضية',1500);return}snap();const k0=shapes.length;clip.forEach(s=>shapes.push(clone(s)));ms=clip.map((_,i)=>k0+i);sel=clip.length===1?k0:-1;refresh();toast('اتلصق '+clip.length+' شكل',1200)}
+ const ngd=()=>Math.max(1e-6,parseFloat($('ngd').value)||1);
+ function nudge(dx,dy,copy){const I=selIdx();if(!I.length)return false;const now=Date.now();if(copy||now-lastNg>700)snap();lastNg=now;if(copy)I.forEach(i=>shapes.push(clone(shapes[i])));shiftS(I.map(i=>shapes[i]),dx,dy);refresh();return true}
+ const KB=[['ملفات',[['Ctrl+S','حفظ المشروع'],['Ctrl+O','فتح مشروع']]],
+  ['تحرير',[['Ctrl+Z','تراجع'],['Ctrl+Y','إعادة'],['Ctrl+A','تحديد الكل'],['Ctrl+X / C / V','قص / نسخ / لصق'],['Delete','حذف المحدد'],['Esc','خروج من الأمر ورجوع للتحديد']]],
+  ['أدوات وعرض',[['T','Transform'],['M','Measure — متر'],['F9','وسّط في اللوح'],['F12','لوحة الأشكال'],['F4','إظهار / إخفاء اللوحة الجانبية'],['F1','الاختصارات']]],
+  ['تحريك ومحاذاة',[['الأسهم','تحريك المحدد بمسافة التحريك'],['Alt + سهم','نافذة Nudge Distance'],['Ctrl+Alt + سهم','نسخ المحدد في مكانه وتحريك الأصل'],['Ctrl + ← → ↑ ↓','محاذاة يسار / يمين / فوق / تحت'],['Shift + ← / ↓','وسط أفقي / وسط رأسي']]],
+  ['رسم الخطوط',[['Enter / Space','إنهاء الخط وكمّل'],['Tab','قفل الخط (مضلع)'],['Shift (ممسوك)','إيقاف المغناطيس مؤقتًا']]]];
+ function kbOpen(){if(!kbDone){kbDone=true;$('kbl').innerHTML=KB.map(([h,r])=>'<h4>'+h+'</h4>'+r.map(([k,d])=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--bd)"><span>'+d+'</span><b dir="ltr" style="white-space:nowrap;font-family:monospace;background:var(--cv);border:1px solid var(--bd);border-radius:5px;padding:1px 6px">'+k+'</b></div>').join('')).join('')}showP('kb_p')}
+ $('kbb').onclick=kbOpen;
+ // Shift ممسوك = إيقاف المغناطيس مؤقتًا
+ addEventListener('keydown',e=>{if(e.key==='Shift'&&!e.repeat&&!typing(e.target)){const c=$('sn');if(c.checked){c.checked=false;shHeld=true}}},true);
+ const shUp=()=>{if(shHeld){$('sn').checked=true;shHeld=false}};
+ addEventListener('keyup',e=>{if(e.key==='Shift')shUp()});addEventListener('blur',shUp);
+ let swallow=false;addEventListener('keyup',e=>{if(swallow&&e.code==='Space'){e.preventDefault();swallow=false}},true);
+ const AR={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+ addEventListener('keydown',e=>{
+  const k=e.code,c=e.ctrlKey||e.metaKey,a=e.altKey,s=e.shiftKey,t=e.target,ty=typing(t);
+  if(e.key==='F1'){e.preventDefault();kbOpen();return}
+  if(e.key==='F4'){e.preventDefault();const sd=$('side');sd.style.display=sd.style.display==='none'?'':'none';dispatchEvent(new Event('resize'));return}
+  if(e.key==='F12'){e.preventDefault();showP('shp_p');return}
+  if(c&&!a&&k==='KeyS'){e.preventDefault();$('ps').click();return}
+  if(c&&!a&&k==='KeyO'){e.preventDefault();$('po').click();return}
+  if(k==='Escape'){if(ty){t.blur();return}
+   if(smS){$('smcn').click();return}
+   if(PAN.some(i=>$(i).style.display==='block')){showP('');return}
+   if(tmp||spen||tool!=='sel'){document.querySelector('[data-t="sel"]').click();tmp=null;spen=null;draw();return}
+   if(selIdx().length){sel=-1;ms=[];draw()}return}
+  if(ty)return;
+  if(c&&!a){
+   if(k==='KeyZ'){e.preventDefault();s?redo():$('und').click();return}
+   if(k==='KeyY'){e.preventDefault();redo();return}
+   if(k==='KeyA'){e.preventDefault();ms=shapes.map((_,i)=>i);sel=-1;draw();return}
+   if(k==='KeyC'){e.preventDefault();copyS();return}
+   if(k==='KeyX'){e.preventDefault();if(copyS())$('del').click();return}
+   if(k==='KeyV'){e.preventDefault();pasteS();return}
+  }
+  if(k==='Delete'&&!c&&!a){if(selIdx().length){e.preventDefault();$('del').click()}return}
+  if(!c&&!a&&!s){
+   if(k==='KeyT'){e.preventDefault();$('trf').click();return}
+   if(k==='KeyM'){e.preventDefault();document.querySelector('[data-t="meas"]').click();return}
+   if((k==='Enter'||k==='Space'||k==='NumpadEnter')&&tmp&&tmp.t==='l'){e.preventDefault();swallow=k==='Space';finLine(false);return}
+  }
+  if(k==='Tab'&&!c&&!a&&tmp&&tmp.t==='l'){e.preventDefault();finLine(true);return}
+  const d=AR[e.key];if(!d)return;if(t&&t.tagName==='SELECT')return;
+  if(!selIdx().length)return;
+  e.preventDefault();
+  if(c&&a){nudge(d[0]*ngd(),d[1]*ngd(),true);return}
+  if(a){showP('ng_p');if($('ng_p').style.display==='block')$('ngd').focus();return}
+  if(c){alignV(e.key==='ArrowLeft'?'l':e.key==='ArrowRight'?'r':e.key==='ArrowUp'?'t':'b');return}
+  if(s){if(e.key==='ArrowLeft')alignV('hc');else if(e.key==='ArrowDown')alignV('vc');return}
+  nudge(d[0]*ngd(),d[1]*ngd(),false)
+ });
+})();
+// ===== معاينة ملفات STL =====
+(function(){
+ const M=$('stl_m'),inp=$('stl_in'),host=$('stl_c'),info=$('stl_i');let S=null;
+ function loadThree(){return new Promise((ok,no)=>{if(window.THREE)return ok(window.THREE);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=()=>window.THREE?ok(window.THREE):no(new Error('three'));s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+ function parseBin(buf){const dv=new DataView(buf);if(buf.byteLength<84)return null;const n=Math.min(dv.getUint32(80,true),Math.floor((buf.byteLength-84)/50));if(n<1)return null;const pos=new Float32Array(n*9);let o=84;for(let i=0;i<n;i++){o+=12;for(let j=0;j<9;j++){pos[i*9+j]=dv.getFloat32(o,true);o+=4}o+=2}return pos}
+ function parseAscii(buf){const txt=new TextDecoder().decode(buf),re=/vertex\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)/g,a=[];let m;while((m=re.exec(txt)))a.push(+m[1],+m[2],+m[3]);if(a.length<9||a.length%9)return null;return new Float32Array(a)}
+ function parseSTL(buf){const head=new TextDecoder().decode(new Uint8Array(buf,0,Math.min(buf.byteLength,1024))),dv=buf.byteLength>=84?new DataView(buf).getUint32(80,true):-1;
+  const exactBin=buf.byteLength>=84&&84+dv*50===buf.byteLength;
+  if(!exactBin&&/^\s*solid/i.test(head)&&/facet|vertex/i.test(head)){const a=parseAscii(buf);if(a)return a}
+  return parseBin(buf)||parseAscii(buf)}
+ function close(){if(S){cancelAnimationFrame(S.raf);S.ro.disconnect();S.geo.dispose();S.mat.dispose();S.r.dispose();S=null}host.innerHTML='';M.style.display='none'}
+ async function openF(file){
+  M.style.display='flex';$('stl_t').textContent=file.name;info.textContent='بيقرا الملف…';
+  if(S){cancelAnimationFrame(S.raf);S.ro.disconnect();S.geo.dispose();S.mat.dispose();S.r.dispose();S=null;host.innerHTML=''}
+  let THREE;try{THREE=await loadThree()}catch(e){info.textContent='تعذر تحميل مكتبة العرض (محتاج اتصال بالإنترنت)';return}
+  let pos;try{pos=parseSTL(await file.arrayBuffer())}catch(e){pos=null}
+  if(!pos){info.textContent='الملف مش STL صالح';return}
+  const n=pos.length/9,mn=[1e30,1e30,1e30],mx=[-1e30,-1e30,-1e30];let vol=0;
+  for(let i=0;i<pos.length;i+=3)for(let k=0;k<3;k++){const v=pos[i+k];if(v<mn[k])mn[k]=v;if(v>mx[k])mx[k]=v}
+  for(let i=0;i<pos.length;i+=9){const ax=pos[i],ay=pos[i+1],az=pos[i+2],bx=pos[i+3],by=pos[i+4],bz=pos[i+5],cx=pos[i+6],cy=pos[i+7],cz=pos[i+8];vol+=ax*(by*cz-bz*cy)-ay*(bx*cz-bz*cx)+az*(bx*cy-by*cx)}
+  vol=Math.abs(vol)/6;const dm=[mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2]],size=Math.max(dm[0],dm[1],dm[2])||1,c=[(mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2],f=v=>(+v.toFixed(2)).toString();
+  info.textContent=n.toLocaleString('en')+' مثلث  |  X '+f(dm[0])+' × Y '+f(dm[1])+' × Z '+f(dm[2])+' (على افتراض إن الوحدة مم)  |  الحجم '+f(vol/1000)+' سم³';
+  let r;try{r=new THREE.WebGLRenderer({antialias:true})}catch(e){info.textContent='الجهاز أو المتصفح مش بيدعم WebGL';return}
+  const W=host.clientWidth||800,H=host.clientHeight||500;r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(W,H);host.innerHTML='';host.appendChild(r.domElement);const el=r.domElement;el.style.cssText='display:block;touch-action:none;width:100%;height:100%';
+  const sc=new THREE.Scene();sc.background=new THREE.Color(0x1b2027);
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.computeVertexNormals();
+  const mat=new THREE.MeshStandardMaterial({color:0x6aa6ff,metalness:.1,roughness:.55,side:THREE.DoubleSide});sc.add(new THREE.Mesh(geo,mat));
+  sc.add(new THREE.HemisphereLight(0xffffff,0x334455,.85));const dl=new THREE.DirectionalLight(0xffffff,.9);sc.add(dl);sc.add(dl.target);
+  const grid=new THREE.GridHelper(size*2.4,20,0x556070,0x2f3846);grid.rotation.x=Math.PI/2;grid.position.set(c[0],c[1],mn[2]);sc.add(grid);
+  const axs=new THREE.AxesHelper(size*.6);axs.position.set(mn[0],mn[1],mn[2]);sc.add(axs);
+  const cam=new THREE.PerspectiveCamera(40,W/H,size/1000,size*200);cam.up.set(0,0,1);
+  S={r,sc,cam,mat,geo,dl,size,th:-Math.PI/4,ph:Math.PI/3,rad:size*1.9,tg:new THREE.Vector3(c[0],c[1],c[2]),THREE,raf:0};
+  const inv=()=>{if(!S||S.raf)return;S.raf=requestAnimationFrame(()=>{if(!S)return;S.raf=0;const s=S,sp=Math.sin(s.ph);s.cam.position.set(s.tg.x+s.rad*sp*Math.cos(s.th),s.tg.y+s.rad*sp*Math.sin(s.th),s.tg.z+s.rad*Math.cos(s.ph));s.cam.up.set(0,0,1);s.cam.lookAt(s.tg);s.dl.position.copy(s.cam.position);s.dl.target.position.copy(s.tg);s.r.render(s.sc,s.cam)})};
+  S.inv=inv;
+  const ro=new ResizeObserver(()=>{if(!S)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;S.r.setSize(w,h);S.cam.aspect=w/h;S.cam.updateProjectionMatrix();inv()});ro.observe(host);S.ro=ro;
+  const P=new Map(),clampR=()=>{S.rad=Math.max(S.size*.05,Math.min(S.size*60,S.rad))};
+  const pan=(dx,dy)=>{const s=S,k=2*s.rad*Math.tan(20*Math.PI/180)/(host.clientHeight||500);s.cam.updateMatrixWorld();const rt=new s.THREE.Vector3().setFromMatrixColumn(s.cam.matrixWorld,0),up=new s.THREE.Vector3().setFromMatrixColumn(s.cam.matrixWorld,1);s.tg.addScaledVector(rt,-dx*k).addScaledVector(up,dy*k)};
+  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey})};
+  el.onpointermove=e=>{const p=P.get(e.pointerId);if(!p||!S)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
+   if(P.size===2){const[a,b]=[...P.values()],d0=Math.hypot(a.x-b.x,a.y-b.y);p.x=e.clientX;p.y=e.clientY;const[a2,b2]=[...P.values()],d1=Math.hypot(a2.x-b2.x,a2.y-b2.y);if(d0>0&&d1>0)S.rad*=d0/d1;clampR();pan(dx/2,dy/2)}
+   else{p.x=e.clientX;p.y=e.clientY;if(p.b===2||p.b===1||p.sh)pan(dx,dy);else{S.th-=dx*.008;S.ph=Math.max(.001,Math.min(Math.PI-.001,S.ph-dy*.008))}}
+   inv()};
+  el.onpointerup=el.onpointercancel=e=>{P.delete(e.pointerId)};el.oncontextmenu=e=>e.preventDefault();
+  el.addEventListener('wheel',e=>{e.preventDefault();S.rad*=Math.exp(e.deltaY*.0015);clampR();inv()},{passive:false});
+  inv()}
+ function setView(v){if(!S)return;const V={iso:[-Math.PI/4,Math.PI/3],top:[-Math.PI/2,.001],front:[-Math.PI/2,Math.PI/2],right:[0,Math.PI/2]}[v];S.th=V[0];S.ph=V[1];S.rad=S.size*1.9;S.tg.set(...S.tg.toArray());S.inv()}
+ document.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>setView(b.dataset.sv));
+ $('stl_w').onclick=()=>{if(S){S.mat.wireframe=!S.mat.wireframe;S.inv()}};
+ $('stl_x').onclick=close;$('stl_o').onclick=()=>inp.click();$('stlb').onclick=()=>inp.click();
+ inp.onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)openF(f)};
+ M.addEventListener('pointerdown',e=>{if(e.target===M)close()});
+ addEventListener('keydown',e=>{if(M.style.display==='flex'){e.stopPropagation();if(e.key==='Escape'){e.preventDefault();close()}}},true);
+ addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+ addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f&&/\.stl$/i.test(f.name)){e.preventDefault();openF(f)}});
+})();
+// ===== ترتيب كروت اللوحة الجانبية =====
+(function(){
+ const sd=$('side'),KEY='cam2dSideOrder',st=$('st');
+ const cur=()=>[...sd.querySelectorAll(':scope>details.sec')];
+ cur().forEach((s,i)=>{s.dataset.k='s'+i;const mv=document.createElement('span');mv.className='mv';mv.innerHTML='<button type="button" data-d="-1" title="لفوق">▲</button><button type="button" data-d="1" title="لتحت">▼</button>';s.querySelector('summary').appendChild(mv)});
+ const def=cur().map(s=>s.dataset.k);
+ const apply=o=>o.forEach(k=>{const e=sd.querySelector(':scope>details[data-k="'+k+'"]');if(e)sd.insertBefore(e,st)});
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cur().map(s=>s.dataset.k)))}catch(e){}};
+ try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(v)){const ok=v.filter(k=>def.includes(k));apply(ok.concat(def.filter(k=>!ok.includes(k))))}}catch(e){}
+ const bar=document.createElement('div');bar.className='sdbar';bar.innerHTML='<button type="button" id="sdo">↕ ترتيب الكروت</button><button type="button" id="sdr" style="display:none">↺ الأصلي</button>';sd.insertBefore(bar,sd.firstChild);
+ let ord=false,openS={};
+ const upd=()=>{const c=cur();c.forEach((s,i)=>{const b=s.querySelectorAll('.mv button');b[0].disabled=i===0;b[1].disabled=i===c.length-1;b[0].style.opacity=i===0?.35:1;b[1].style.opacity=i===c.length-1?.35:1})};
+ $('sdo').onclick=()=>{ord=!ord;sd.classList.toggle('ordering',ord);$('sdo').textContent=ord?'✓ تم':'↕ ترتيب الكروت';$('sdr').style.display=ord?'':'none';
+  if(ord){openS={};cur().forEach(s=>{openS[s.dataset.k]=s.open;s.open=false});upd()}else cur().forEach(s=>{if(s.dataset.k in openS)s.open=openS[s.dataset.k]})};
+ $('sdr').onclick=()=>{apply(def);save();upd()};
+ sd.addEventListener('click',e=>{const b=e.target.closest('.mv button');
+  if(b){e.preventDefault();e.stopPropagation();const s=b.closest('details'),d=+b.dataset.d,c=cur(),j=c.indexOf(s)+d;if(j<0||j>=c.length)return;if(d<0)sd.insertBefore(s,c[j]);else sd.insertBefore(c[j],s);save();upd();s.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+  if(ord&&e.target.closest('summary'))e.preventDefault()},true);
+})();
+// ===== Vector Doctor =====
+let vdM=[];
+function drawVD(){if(!vdM.length)return;g.save();g.lineWidth=2;g.strokeStyle='#e03131';vdM.forEach(m=>{const q=W2S(m.p);g.beginPath();g.arc(q[0],q[1],9,0,7);g.stroke();g.beginPath();if(m.k==='c'){g.moveTo(q[0]-14,q[1]);g.lineTo(q[0]+14,q[1]);g.moveTo(q[0],q[1]-14);g.lineTo(q[0],q[1]+14)}else{g.moveTo(q[0]-6,q[1]-6);g.lineTo(q[0]+6,q[1]+6);g.moveTo(q[0]+6,q[1]-6);g.lineTo(q[0]-6,q[1]+6)}g.stroke()});g.restore()}
+(function(){
+ const hyp=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),nv=i=>parseFloat($(i).value)||0,isCl=s=>s.t==='c'||!!s.cl;
+ const cPts=s=>{const a=[];for(let i=0;i<96;i++){const t=i/96*Math.PI*2;a.push([s.c[0]+s.r*Math.cos(t),s.c[1]+s.r*Math.sin(t)])}return a};
+ const PT=s=>s.t==='c'?cPts(s):s.p;
+ const len=s=>{if(s.t==='c')return 2*Math.PI*s.r;const p=s.p;let L=0;for(let i=1;i<p.length;i++)L+=hyp(p[i],p[i-1]);if(s.cl&&p.length>1)L+=hyp(p[p.length-1],p[0]);return L};
+ const sar=p=>{let a=0;for(let i=0;i<p.length;i++){const q=p[(i+1)%p.length];a+=p[i][0]*q[1]-q[0]*p[i][1]}return a/2};
+ const area=s=>s.t==='c'?Math.PI*s.r*s.r:(s.cl&&s.p.length>2?Math.abs(sar(s.p)):0);
+ const cand=()=>{if($('vds').checked){const I=selIdx();if(!I.length){toast('مفيش تحديد حالي — حدد أشكال أو شيل علامة Select from current selection only',3500);return null}return I.slice()}return shapes.map((_,i)=>i)};
+ function xs(a,b,c,d){const rx=b[0]-a[0],ry=b[1]-a[1],sx=d[0]-c[0],sy=d[1]-c[1],den=rx*sy-ry*sx;if(Math.abs(den)<1e-12)return null;const qx=c[0]-a[0],qy=c[1]-a[1],t=(qx*sy-qy*sx)/den,u=(qx*ry-qy*rx)/den,e=1e-9;return(t>e&&t<1-e&&u>e&&u<1-e)?{t,u,p:[a[0]+t*rx,a[1]+t*ry]}:null}
+ function sameSh(a,b,tol){if(a.t!==b.t)return false;if(a.t==='c')return hyp(a.c,b.c)<=tol&&Math.abs(a.r-b.r)<=tol;
+  if(!!a.cl!==!!b.cl||a.p.length!==b.p.length)return false;const n=a.p.length,eq=f=>{for(let i=0;i<n;i++)if(hyp(a.p[i],f(i))>tol)return false;return true};
+  if(eq(i=>b.p[i])||eq(i=>b.p[n-1-i]))return true;
+  if(a.cl)for(let k=1;k<n;k++)if(eq(i=>b.p[(i+k)%n])||eq(i=>b.p[(((k-i)%n)+n)%n]))return true;return false}
+ function dupSet(C,tol){const keep=[],dup=new Set(),bb=i=>bbox(shapes[i]);C.forEach(j=>{const sj=shapes[j],bj=bb(j);for(const i of keep){const si=shapes[i];if(si.t!==sj.t)continue;if(si.t==='p'&&si.p.length!==sj.p.length)continue;const bi=bb(i);if(Math.abs(bi[0]-bj[0])>tol||Math.abs(bi[1]-bj[1])>tol||Math.abs(bi[2]-bj[2])>tol||Math.abs(bi[3]-bj[3])>tol)continue;if(sameSh(si,sj,tol)){dup.add(j);return}}keep.push(j)});return dup}
+ function findC(C,tol){const out=[];C.forEach(si=>{const s=shapes[si];if(s.t!=='p')return;const P=s.p,n=P.length,ix=P.map((_,i)=>i).sort((a,b)=>P[a][0]-P[b][0]);
+  for(let a=0;a<n;a++){const i=ix[a];for(let b=a+1;b<n;b++){const j=ix[b];if(P[j][0]-P[i][0]>tol)break;if(hyp(P[i],P[j])<=tol)out.push({p:P[i]})}}});return out}
+ function findX(C){const S=[];C.forEach(si=>{const s=shapes[si],P=PT(s),n=P.length,cl=isCl(s),m=cl?n:n-1;for(let k=0;k<m;k++)S.push({a:P[k],b:P[(k+1)%n],si,k,m,cl})});
+  const N=S.length;if(N<2)return[];let x0=1e30,y0=1e30,x1=-1e30,y1=-1e30;S.forEach(q=>[q.a,q.b].forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}));
+  const cs=Math.max(Math.max(x1-x0,y1-y0)/Math.max(8,Math.floor(Math.sqrt(N))),1e-6),G=new Map(),big=[];
+  S.forEach((q,id)=>{const ax=Math.floor((Math.min(q.a[0],q.b[0])-x0)/cs),bx=Math.floor((Math.max(q.a[0],q.b[0])-x0)/cs),ay=Math.floor((Math.min(q.a[1],q.b[1])-y0)/cs),by=Math.floor((Math.max(q.a[1],q.b[1])-y0)/cs);if((bx-ax+1)*(by-ay+1)>400){big.push(id);return}for(let cx=ax;cx<=bx;cx++)for(let cy=ay;cy<=by;cy++){const key=cx*65536+cy;let l=G.get(key);if(!l)G.set(key,l=[]);l.push(id)}});
+  const seen=new Set(),out=[],test=(i,j)=>{if(i>j){const t=i;i=j;j=t}const key=i*N+j;if(seen.has(key))return;seen.add(key);const A=S[i],B=S[j];if(A.si===B.si){const d=Math.abs(A.k-B.k);if(d<=1||(A.cl&&d===A.m-1))return}const r=xs(A.a,A.b,B.a,B.b);if(r)out.push({p:r.p})};
+  G.forEach(l=>{for(let a=0;a<l.length&&out.length<3000;a++)for(let b=a+1;b<l.length;b++)test(l[a],l[b])});
+  big.forEach(i=>{for(let j=0;j<N;j++)if(j!==i)test(i,j)});return out}
+ function rmLoops(s){let removed=0,guard=0;const L=a=>{let l=0;for(let k=1;k<a.length;k++)l+=hyp(a[k],a[k-1]);return l};
+  while(guard++<500){const P=s.p,n=P.length,cl=!!s.cl,m=cl?n:n-1;let hit=null;
+   outer:for(let i=0;i<m;i++)for(let j=i+2;j<m;j++){if(cl&&i===0&&j===m-1)continue;const r=xs(P[i],P[(i+1)%n],P[j],P[(j+1)%n]);if(r){hit={i,j,p:r.p};break outer}}
+   if(!hit)break;const{i,j,p}=hit,inner=P.slice(i+1,j+1);let Q;
+   if(!cl)Q=P.slice(0,i+1).concat([p],P.slice(j+1));
+   else{const outr=P.slice(j+1).concat(P.slice(0,i+1));Q=L(inner)<=L(outr)?P.slice(0,i+1).concat([p],P.slice(j+1)):[p].concat(inner)}
+   if(Q.length<2)break;s.p=Q;if(s.hj)s.hj=[];if(s.hc)s.hc=[];removed++}
+  return removed}
+ const pick=fn=>{const C=cand();if(!C)return;const I=C.filter(i=>fn(shapes[i],i));sel=-1;ms=I;draw();toast(I.length?'اتحدد '+I.length+' شكل':'مفيش أشكال مطابقة',2200)};
+ const thr=id=>{const v=nv(id);if(!(v>0)){toast('اكتب قيمة أكبر من صفر',2000);return null}return v};
+ const ACT={open:()=>pick(s=>s.t==='p'&&!s.cl),closed:()=>pick(s=>isCl(s)),
+  dup:()=>{const C=cand();if(!C)return;const D=dupSet(C,nv('vdt'));sel=-1;ms=C.filter(i=>D.has(i));draw();toast(ms.length?'اتحددت '+ms.length+' نسخة مكررة (الأصل مش محدد)':'مفيش أشكال مكررة',2800)},
+  cw:()=>pick(s=>s.t==='p'&&s.cl&&s.p.length>2&&sar(s.p)<0),ccw:()=>pick(s=>s.t==='p'&&s.cl&&s.p.length>2&&sar(s.p)>0),
+  asm:()=>{const v=thr('vda1');if(v!==null)pick(s=>isCl(s)&&area(s)<v)},alg:()=>{const v=thr('vda2');if(v!==null)pick(s=>isCl(s)&&area(s)>v)},
+  lsh:()=>{const v=thr('vdl1');if(v!==null)pick(s=>len(s)<v)},llg:()=>{const v=thr('vdl2');if(v!==null)pick(s=>len(s)>v)}};
+ document.querySelectorAll('#vd_p [data-vd]').forEach(b=>b.onclick=ACT[b.dataset.vd]);
+ $('vdid').onclick=()=>{const C=cand();if(!C)return;vdM=[];let nc=0,ni=0;
+  if($('vdc').checked){const c=findC(C,nv('vdct'));nc=c.length;c.forEach(x=>vdM.push({p:x.p,k:'c'}))}
+  if($('vdi').checked){const x=findX(C);ni=x.length;x.slice(0,3000).forEach(q=>vdM.push({p:q.p,k:'i'}))}
+  draw();toast(nc||ni?('لاقيت '+nc+' نقطة متطابقة و '+ni+' تقاطع'):'مفيش مشاكل ✓',3200)};
+ $('vdcl').onclick=()=>{vdM=[];draw()};
+ $('vdfx').onclick=()=>{if(!$('vdl').checked){toast('علّم Remove vector loops الأول',2200);return}const C=cand();if(!C)return;snap();let n=0,sh=0;
+  C.forEach(i=>{const s=shapes[i];if(s.t!=='p'||s.p.length<4)return;const r=rmLoops(s);if(r){n+=r;sh++}});
+  if(!n){hist.pop();toast('مفيش لوبات اتلاقت ✓',2200);return}
+  vdM=[];paths=[];save();draw();toast('اتشالت '+n+' لوب من '+sh+' شكل',3000)};
+ $('vdb').onclick=()=>showP('vd_p');
+})();
 // ===== Offset Vectors =====
 // تتبع المسار المتوازي: نبني المقاطع الخام (أضلاع مزاحة + وصلات الأركان)، نقسمها عند تقاطعاتها،
 // نشيل الأجزاء اللي أقرب من المسافة المطلوبة للشكل الأصلي، وبعدين نوصل الباقي في مسارات.
@@ -519,7 +824,7 @@ function doOffset(){const I=selIdx();if(!I.length){toast('حدد خط أو شك�
  snap();const keepS=keep?shapes:shapes.filter((_,i)=>!I.includes(i)),s0=keepS.length;shapes=keepS.concat(out);
  ms=out.map((_,i)=>s0+i);sel=-1;paths=[];save();showP('');draw();
  toast('تم عمل Offset ('+out.length+' شكل)'+(big?' — الشكل كبير وممكن يكون بطيء':''),4000)}
-function showP(id){['mp','jp','tp','gp','shp_p','aln_p','off_p','sm_p','trf_p'].forEach(i=>{const e=$(i);e.style.display=(i===id&&e.style.display!=='block')?'block':'none'});try{draw()}catch(e){}}
+function showP(id){['mp','jp','tp','gp','shp_p','aln_p','off_p','sm_p','trf_p','pen_p','ng_p','kb_p','vd_p','nd_p','mk_p'].forEach(i=>{const e=$(i);e.style.display=(i===id&&e.style.display!=='block')?'block':'none'});try{draw()}catch(e){}}
 $('bp').onclick=()=>showP('jp');$('bt').onclick=()=>showP('tp');
 document.querySelectorAll('.fx').forEach(b=>b.onclick=()=>showP(''));
 $('shp').onclick=()=>showP('shp_p');$('aln').onclick=()=>showP('aln_p');$('offb').onclick=()=>showP('off_p');$('odo').onclick=doOffset;
@@ -564,6 +869,70 @@ function doJoin2(kind){const I=(selIdx().length?selIdx():shapes.map((_,i)=>i)).f
 document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>doJoin2(b.dataset.j));
 var mm=false;
 var spen=null;
+var ndDrag=null,ndI=-1,ndAdd=false;
+var vCtrl=false,vShift=false,vAlt=false,vShSnap=false,cpP=false,cpH=-1;
+(function(){const ids={vk_c:'c',vk_s:'s',vk_a:'a'};
+ function ref(){$('vk_c').classList.toggle('on',vCtrl);$('vk_s').classList.toggle('on',vShift);$('vk_a').classList.toggle('on',vAlt);const t=[vCtrl&&'Ctrl',vShift&&'Shift',vAlt&&'Alt'].filter(Boolean);$('vkb').textContent=t.length?t.join('+')+' ✓':'Ctrl·Shift·Alt';$('vkb').classList.toggle('on',t.length>0)}
+ function setS(v){vShift=v;if(v){if($('sn').checked){$('sn').checked=false;vShSnap=true}}else if(vShSnap){$('sn').checked=true;vShSnap=false}}
+ $('vkb').onclick=()=>showP('mk_p');
+ $('vk_c').onclick=()=>{vCtrl=!vCtrl;ref()};$('vk_s').onclick=()=>{setS(!vShift);ref()};$('vk_a').onclick=()=>{vAlt=!vAlt;ref()};
+ $('vk_x').onclick=()=>{vCtrl=vAlt=false;setS(false);ref()};
+ document.querySelectorAll('.vka').forEach(b=>b.onclick=()=>{const k=b.dataset.k;window.dispatchEvent(new KeyboardEvent('keydown',{key:k,code:k,ctrlKey:vCtrl,shiftKey:vShift,altKey:vAlt,bubbles:true,cancelable:true}))});
+})();
+function ndRaw(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+function ndRemapIns(a,k){if(!a)return a;const o=[];a.forEach(j=>{if(j<k)o.push(j);else if(j===k)o.push(k,k+1);else o.push(j+1)});return o}
+function ndInsert(s,k,pt){s.p.splice(k+1,0,[pt[0],pt[1]]);s.hj=ndRemapIns(s.hj,k);s.hc=ndRemapIns(s.hc,k)}
+function ndDown(e,w){const px=ndRaw(e),tol=e.pointerType==='pen'?14:20,raw=S2W(px),s=sel>=0?shapes[sel]:null;
+ const pick=()=>{const h=hit(raw);if(h>=0&&h!==sel){sel=h;ms=[];ndI=-1}else if(h<0)ndI=-1};
+ if(!s){pick();return}
+ const sc=q=>{const p=W2S(q);return Math.hypot(p[0]-px[0],p[1]-px[1])};
+ if(s.t==='c'){if(sc(s.c)<tol){ndDrag={k:'c',sn:false};return}if(sc([s.c[0]+s.r,s.c[1]])<tol){ndDrag={k:'r',sn:false};return}pick();return}
+ let bk=-1,bd=tol;s.p.forEach((q,k)=>{const d=sc(q);if(d<bd){bd=d;bk=k}});
+ if(bk>=0){ndI=bk;ndDrag={k:bk,sn:false};return}
+ const n=s.p.length,m=s.cl?n:n-1;
+ for(let k=0;k<m;k++){const a=s.p[k],b=s.p[(k+1)%n],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(sc(mid)<tol*.8){snap();ndInsert(s,k,mid);ndI=k+1;ndDrag={k:k+1,sn:true};paths=[];return}}
+ if(ndAdd){let bs=-1,bdd=tol/V.s,bp=null;for(let k=0;k<m;k++){const a=s.p[k],b=s.p[(k+1)%n],dx=b[0]-a[0],dy=b[1]-a[1],l2=dx*dx+dy*dy;if(!l2)continue;let t=((raw[0]-a[0])*dx+(raw[1]-a[1])*dy)/l2;t=Math.max(0,Math.min(1,t));const q=[a[0]+t*dx,a[1]+t*dy],d=Math.hypot(raw[0]-q[0],raw[1]-q[1]);if(d<bdd){bdd=d;bs=k;bp=q}}
+  if(bs>=0){snap();ndInsert(s,bs,bp);ndI=bs+1;paths=[];save();return}}
+ pick()}
+function ndMove(w){const s=sel>=0?shapes[sel]:null;if(!s||!ndDrag)return;if(!ndDrag.sn){snap();ndDrag.sn=true}
+ if(ndDrag.k==='c')s.c=[w[0],w[1]];else if(ndDrag.k==='r')s.r=Math.max(.01,Math.hypot(w[0]-s.c[0],w[1]-s.c[1]));else s.p[ndDrag.k]=[w[0],w[1]];paths=[]}
+function ndUp(){if(ndDrag){ndDrag=null;save()}}
+function drawNodes(){if(tool!=='node'||sel<0||!shapes[sel])return;const s=shapes[sel];g.save();g.lineWidth=2;g.strokeStyle='#1f6feb';
+ if(s.t==='c'){const c=W2S(s.c),h=W2S([s.c[0]+s.r,s.c[1]]);g.fillStyle='#fff';g.fillRect(c[0]-6,c[1]-6,12,12);g.strokeRect(c[0]-6,c[1]-6,12,12);g.beginPath();g.moveTo(h[0],h[1]-8);g.lineTo(h[0]+8,h[1]);g.lineTo(h[0],h[1]+8);g.lineTo(h[0]-8,h[1]);g.closePath();g.fillStyle='#f08c00';g.fill();g.stroke()}
+ else{const n=s.p.length,m=s.cl?n:n-1;
+  for(let k=0;k<m;k++){const a=W2S(s.p[k]),b=W2S(s.p[(k+1)%n]),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;g.beginPath();g.arc(x,y,5,0,7);g.fillStyle='rgba(31,111,235,.18)';g.fill();g.stroke();g.beginPath();g.moveTo(x-3,y);g.lineTo(x+3,y);g.moveTo(x,y-3);g.lineTo(x,y+3);g.stroke()}
+  s.p.forEach((q,k)=>{const p=W2S(q),on=k===ndI;g.fillStyle=on?'#f08c00':'#fff';g.fillRect(p[0]-6,p[1]-6,12,12);g.strokeRect(p[0]-6,p[1]-6,12,12);if(k===0){g.beginPath();g.arc(p[0],p[1],10,0,7);g.stroke()}})}
+ g.restore();ndPanel()}
+function ndPanel(){const el=$('nd_p');if(!el||el.style.display!=='block')return;const s=sel>=0?shapes[sel]:null;let t='دوس على شكل عشان تعدّل نقطه';
+ if(s)t=s.t==='c'?'دايرة: المربع للمركز والمعين البرتقالي للقطر':'عدد النقط: '+s.p.length+(s.cl?' (مقفول)':' (مفتوح)')+(ndI>=0?' | المحددة رقم '+(ndI+1):'');
+ $('ndi').textContent=t;const a=document.activeElement&&document.activeElement.id;
+ if(a!=='ndx'&&a!=='ndy'){const ok=s&&s.t==='p'&&ndI>=0&&s.p[ndI];$('ndx').value=ok?r2(s.p[ndI][0]):'';$('ndy').value=ok?r2(s.p[ndI][1]):''}}
+function ndFillet(P,i,R,cl){const n=P.length;if(!cl&&(i<=0||i>=n-1))return{e:'التدوير بيشتغل على الأركان اللي في النص بس، مش على طرف الخط'};
+ const a=P[(i-1+n)%n],p=P[i],b=P[(i+1)%n];let ux=a[0]-p[0],uy=a[1]-p[1],vx=b[0]-p[0],vy=b[1]-p[1];const la=Math.hypot(ux,uy),lb=Math.hypot(vx,vy);
+ if(la<1e-9||lb<1e-9)return{e:'فيه ضلع طوله صفر'};ux/=la;uy/=la;vx/=lb;vy/=lb;
+ const th=Math.acos(Math.max(-1,Math.min(1,ux*vx+uy*vy)));if(th<.05||th>Math.PI-.05)return{e:'الركن مستقيم تقريباً'};
+ let t=R/Math.tan(th/2),note='';const lim=Math.min(la,lb)*.98;if(t>lim){t=lim;R=t*Math.tan(th/2);note='نصف القطر اتصغر لـ '+R.toFixed(2)+' عشان الأضلاع قصيرة'}
+ const T1=[p[0]+ux*t,p[1]+uy*t],T2=[p[0]+vx*t,p[1]+vy*t];let bx=ux+vx,by=uy+vy;const bl=Math.hypot(bx,by);bx/=bl;by/=bl;const dc=R/Math.sin(th/2),C=[p[0]+bx*dc,p[1]+by*dc];
+ const a1=Math.atan2(T1[1]-C[1],T1[0]-C[0]);let sw=Math.atan2(T2[1]-C[1],T2[0]-C[0])-a1;while(sw>Math.PI)sw-=2*Math.PI;while(sw<-Math.PI)sw+=2*Math.PI;
+ const N=segN(R,Math.abs(sw)),pts=[];for(let k=0;k<=N;k++){const q=a1+sw*k/N;pts.push([C[0]+R*Math.cos(q),C[1]+R*Math.sin(q)])}return{pts,note}}
+(function(){const P_=()=>sel>=0&&shapes[sel]&&shapes[sel].t==='p'?shapes[sel]:null,done=()=>{paths=[];save();draw()};
+ $('nbn').addEventListener('click',()=>{if($('nd_p').style.display!=='block')showP('nd_p')});
+ $('ndx').onchange=$('ndy').onchange=()=>{const s=P_();if(!s||ndI<0)return;const x=parseFloat($('ndx').value),y=parseFloat($('ndy').value);if(isNaN(x)||isNaN(y))return;snap();s.p[ndI]=[x,y];done()};
+ $('ndp').onclick=()=>{const s=P_();if(!s)return;ndI=(ndI<0?0:ndI-1+s.p.length)%s.p.length;draw()};
+ $('ndn').onclick=()=>{const s=P_();if(!s)return;ndI=(ndI+1)%s.p.length;draw()};
+ $('nda').onclick=()=>{ndAdd=!ndAdd;$('nda').classList.toggle('on',ndAdd);toast(ndAdd?'دوس على الخط عشان تضيف نقطة':'وقف إضافة النقط',1500)};
+ $('ndd').onclick=()=>{const s=P_();if(!s||ndI<0){toast('اختار نقطة الأول');return}const min=s.cl?3:2;if(s.p.length<=min){toast('الشكل محتاج '+min+' نقط على الأقل');return}snap();s.p.splice(ndI,1);delete s.hj;delete s.hc;ndI=Math.min(ndI,s.p.length-1);done()};
+ $('ndb').onclick=()=>{const s=P_();if(!s||ndI<0){toast('اختار نقطة الأول');return}const n=s.p.length,i=ndI,cp=a=>a.map(q=>[q[0],q[1]]);
+  if(s.cl){snap();shapes[sel]={t:'p',p:cp(s.p.slice(i).concat(s.p.slice(0,i),[s.p[i]])),cl:false,col:s.col}}
+  else{if(i<=0||i>=n-1){toast('اختار نقطة في النص مش في الطرف');return}snap();shapes.splice(sel,1,{t:'p',p:cp(s.p.slice(0,i+1)),cl:false,col:s.col},{t:'p',p:cp(s.p.slice(i)),cl:false,col:s.col})}
+  ndI=-1;done();toast('اتفصل عند النقطة',1800)};
+ $('ndc').onclick=()=>{const s=P_();if(!s){toast('اختار شكل الأول');return}
+  if(s.cl){const i=ndI<0?0:ndI;snap();s.p=s.p.slice(i).concat(s.p.slice(0,i));s.cl=false;delete s.hj;delete s.hc;ndI=-1;toast('اتفتح الشكل',1500)}
+  else{if(s.p.length<3){toast('محتاج 3 نقط على الأقل');return}snap();const a=s.p[0],b=s.p[s.p.length-1];if(Math.hypot(a[0]-b[0],a[1]-b[1])<1e-6)s.p.pop();s.cl=true;toast('اتقفل الشكل',1500)}done()};
+ $('ndf').onclick=()=>{const s=P_();if(!s||ndI<0){toast('اختار الركن (النقطة) الأول');return}const R=num('ndr');if(!(R>0)){toast('اكتب نصف قطر أكبر من صفر');return}
+  const r=ndFillet(s.p,ndI,R,s.cl);if(r.e){toast(r.e,3000);return}snap();s.p.splice(ndI,1,...r.pts);delete s.hj;delete s.hc;ndI=-1;done();if(r.note)toast(r.note,3500)};
+ $('ndv').onclick=()=>{const s=sel>=0?shapes[sel]:null;if(!s||s.t!=='c'){toast('اختار دايرة الأول');return}snap();shapes[sel]={t:'p',p:circPts(s.c,s.r),cl:true,col:s.col};ndI=-1;done();toast('الدايرة بقت نقط تقدر تعدّلها',2000)};
+})();;
 function rawW(e){const r=cv.getBoundingClientRect();return S2W([e.clientX-r.left,e.clientY-r.top])}
 function resamp(P,n){const c=[0];for(let i=1;i<P.length;i++)c.push(c[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const L=c[c.length-1],o=[];let j=0;for(let k=0;k<n;k++){const t=L*k/(n-1);while(j<c.length-2&&c[j+1]<t)j++;const d=c[j+1]-c[j]||1,f=Math.min(1,Math.max(0,(t-c[j])/d));o.push([P[j][0]+(P[j+1][0]-P[j][0])*f,P[j][1]+(P[j+1][1]-P[j][1])*f])}return o}
 function fitC(Q){const n=Q.length;let mx=0,my=0;Q.forEach(q=>{mx+=q[0];my+=q[1]});mx/=n;my/=n;let Suu=0,Suv=0,Svv=0,Suuu=0,Svvv=0,Suvv=0,Svuu=0;Q.forEach(q=>{const u=q[0]-mx,v=q[1]-my;Suu+=u*u;Suv+=u*v;Svv+=v*v;Suuu+=u*u*u;Svvv+=v*v*v;Suvv+=u*v*v;Svuu+=v*u*u});const det=Suu*Svv-Suv*Suv;if(Math.abs(det)<1e-12)return null;const b1=.5*(Suuu+Suvv),b2=.5*(Svvv+Svuu),uc=(b1*Svv-b2*Suv)/det,vc=(Suu*b2-Suv*b1)/det,r=Math.sqrt(uc*uc+vc*vc+(Suu+Svv)/n),cx=mx+uc,cy=my+vc;let e=0;Q.forEach(q=>{const d=Math.hypot(q[0]-cx,q[1]-cy)-r;e+=d*d});return{cx,cy,r,err:Math.sqrt(e/n)/r}}
@@ -639,11 +1008,17 @@ $('smok').onclick=()=>{if(smS){ms=smS.I.slice();save();smS=null}showP('');toast(
 $('smag').onclick=()=>{if(!smS)return;ms=smS.I.slice();save();smStart();smPrev();toast('اتطبق — حرك المؤشر تاني لو عايز أقوى',2500)};
 const smCancel=()=>{if(smS){smS.I.forEach((i,j)=>shapes[i]=smS.orig[j]);hist.pop();smS=null;paths=[];save();draw()}showP('')};
 $('smcn').onclick=smCancel;$('smx').onclick=smCancel;
+$('pnk').addEventListener('input',()=>{$('pnv').textContent=$('pnk').value});
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='spen'){if($('pen_p').style.display!=='block')showP('pen_p')}else if($('pen_p').style.display==='block')showP('')}));
 // ===== مغناطيس الـ S PEN: أطراف الخطوط والزوايا ومراكز الدواير =====
 let penHov=null;
 function penCands(){const o=[];shapes.forEach(s=>{if(s.t==='c'){o.push(s.c,[s.c[0]+s.r,s.c[1]],[s.c[0]-s.r,s.c[1]],[s.c[0],s.c[1]+s.r],[s.c[0],s.c[1]-s.r]);return}
  const p=s.p,n=p.length;if(!n)return;if(!s.cl){o.push(p[0],p[n-1])}for(let i=s.cl?0:1;i<(s.cl?n:n-1);i++){if(n<3)break;if(turn(p[(i-1+n)%n],p[i],p[(i+1)%n])>25)o.push(p[i])}});return o}
-function penSnap(q){if(!$('sn').checked)return null;let b=null,bd=18/V.s;penCands().forEach(c=>{const d=Math.hypot(c[0]-q[0],c[1]-q[1]);if(d<bd){bd=d;b=c}});return b?[b[0],b[1]]:null}
+function penSnap(q){if(!$('sn').checked)return null;const m=$('pnm')?$('pnm').value:'pts';if(m==='none')return null;const tol=18/V.s;
+ if(m==='pts'||m==='all'){let b=null,bd=tol;penCands().forEach(c=>{const d=Math.hypot(c[0]-q[0],c[1]-q[1]);if(d<bd){bd=d;b=c}});if(b)return[b[0],b[1]]}
+ if(m==='grid'||m==='all'){const gs0=Math.max(1,num('gs')||100),gs=$('sgm')&&$('sgm').checked?gs0/2:gs0;if(gs*V.s<10)return null;const gx=Math.round(q[0]/gs)*gs,gy=Math.round(q[1]/gs)*gs;if(Math.hypot(gx-q[0],gy-q[1])<tol)return[gx,gy]}
+ return null}
+function penIsGrid(q){return!penCands().some(c=>Math.abs(c[0]-q[0])<1e-9&&Math.abs(c[1]-q[1])<1e-9)}
 cv.addEventListener('pointermove',e=>{if(tool!=='spen'||spen||P.size)return;const h=penSnap(rawW(e)),c=penHov;if((h&&!c)||(!h&&c)||(h&&c&&(h[0]!==c[0]||h[1]!==c[1]))){penHov=h;draw()}});
 cv.addEventListener('pointerleave',()=>{if(penHov){penHov=null;draw()}});
 function applyPenSnap(r,P,s0,s1){if(!s0&&!s1)return '';const near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),A0=P[0],A1=P[P.length-1];
@@ -677,7 +1052,7 @@ function arrowRecog(P,diag){const V0=rdp(P,.05*diag),d=(a,b)=>Math.hypot(a[0]-b[
   if(best){const h=headOK(T,best.back,V3[0],V3[2],0);if(h){const E=best.E,u=[-best.back[0],-best.back[1]],hd=mkArrow([E[0]-u[0],E[1]-u[1]],E,h.h,h.ang)[1];return{head:true,s:hd,n:'راس سهم على طرف الخط ➜'}}}}
  return null}
 function spenDone(){const P=spen.p,s0=spen.s0,lq=P[P.length-1],s1=penSnap(lq);spen=null;if(s1)P[P.length-1]=s1;if(P.length<4){draw();return}const r=recog(P);if(!r){draw();toast('الرسمة صغيرة، ارسم أكبر شوية',2000);return}
- const sn=applyPenSnap(r,P,s0,s1);snap();const L=r.ss||[r.s],k0=shapes.length;shapes.push(...L);sel=L.length===1?k0:-1;ms=L.length>1?L.map((_,i)=>k0+i):[];paths=[];save();draw();toast('S PEN: '+r.n+(sn?' 🧲 '+sn:''),2200)}
+ const sn=applyPenSnap(r,P,s0,s1);snap();const penSm=s=>{if(!$('pns').checked||r.arrow||r.head||s.t!=='p'||s.p.length<3)return s;const o=smoothShape(s,+$('pnk').value,$('pnc').checked);if(!o)return s;return o.t==='c'?Object.assign(o,s.col?{col:s.col}:{}):{...s,...o}};const L=(r.ss||[r.s]).map(penSm),k0=shapes.length;shapes.push(...L);sel=L.length===1?k0:-1;ms=L.length>1?L.map((_,i)=>k0+i):[];paths=[];save();draw();toast('S PEN: '+r.n+(sn?' 🧲 '+sn:''),2200)}
 (function(){var bar=$('bar'),rb=$('rbar'),BARS=[bar,rb],KEY='cam2dOrder',ord=false,cur=null,H=new Set(),orig=[].slice.call(bar.children);
  orig.forEach(function(e,i){e.dataset.k=e.id?e.id:e.dataset.t?'t_'+e.dataset.t:e.className?'c_'+e.className.split(' ')[0]:'i'+i});
  // الأدوات اللي بتروح القايمة اليمين أول مرة
@@ -934,7 +1309,7 @@ function touches(s,x0,y0,x1,y1){const bb=bbox(s);if(bb[2]<x0||bb[0]>x1||bb[3]<y0
  return false}
 function finBox(){const b=box;box=null;const x0=Math.min(b.a[0],b.b[0]),x1=Math.max(b.a[0],b.b[0]),y0=Math.min(b.a[1],b.b[1]),y1=Math.max(b.a[1],b.b[1]),cross=b.b[0]<b.a[0];
  if(x1-x0<3/V.s&&y1-y0<3/V.s){draw();return}
- ms=[];shapes.forEach((s,i)=>{const bb=bbox(s),ok=cross?touches(s,x0,y0,x1,y1):(bb[0]>=x0&&bb[2]<=x1&&bb[1]>=y0&&bb[3]<=y1);if(ok)ms.push(i)});
+ const prev=b.add?selIdx():[];ms=[];shapes.forEach((s,i)=>{const bb=bbox(s),ok=cross?touches(s,x0,y0,x1,y1):(bb[0]>=x0&&bb[2]<=x1&&bb[1]>=y0&&bb[3]<=y1);if(ok)ms.push(i)});prev.forEach(i=>{if(!ms.includes(i))ms.push(i)});
  if(ms.length===1){sel=ms[0];ms=[]}else sel=-1;draw()}
 let sim=null;
 function simStart(){if(!paths.length)$('calc').click();if(!paths.length)return;const pts=[],cum=[];
